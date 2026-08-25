@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}My Profile — SkillSwap AI{% endblock %}
+{% block content %}
+
+<div class="profile-header card">
+  <h1>{{ user['name'] }}</h1>
+  <p class="muted">{{ user['branch'] }}{% if user['branch'] and user['college'] %} · {% endif %}{{ user['college'] }}</p>
+  <p>{{ user['bio'] or 'No bio yet.' }}</p>
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: {{ completion }}%"></div>
+  </div>
+  <p class="muted small">{{ completion }}% profile complete</p>
+  <a href="{{ url_for('profile.edit_profile') }}" class="btn btn-outline btn-sm">Edit Profile</a>
+</div>
+
+<div class="profile-grid">
+  <div class="card">
+    <h3>Skills</h3>
+    {% if have %}
+      <div class="tag-list">
+        {% for s in have %}<span class="tag">{{ s['name'] }} · {{ s['level'] }}</span>{% endfor %}
+      </div>
+    {% else %}<p class="muted">No skills added yet.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Can Teach</h3>
+    {% if can_teach %}
+      <div class="tag-list">
+        {% for s in can_teach %}<span class="tag tag-teach">{{ s['name'] }}</span>{% endfor %}
+      </div>
+    {% else %}<p class="muted">Nothing added yet.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Wants to Learn</h3>
+    {% if want_to_learn %}
+      <div class="tag-list">
+        {% for s in want_to_learn %}<span class="tag tag-learn">{{ s['name'] }}</span>{% endfor %}
+      </div>
+    {% else %}<p class="muted">Nothing added yet.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Details</h3>
+    <p><strong>Experience:</strong> {{ user['experience'] or '—' }}</p>
+    <p><strong>Availability:</strong> {{ user['availability'] or '—' }}</p>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Match Results — SkillSwap AI{% endblock %}
+{% block content %}
+
+<h1>Match Results</h1>
+<p class="muted">
+  Based on: "{{ parsed.raw_text }}" —
+  {% if parsed.skills %}looking for {{ parsed.skills|join(', ') }}{% else %}general match{% endif %}
+</p>
+
+{% if matches %}
+<div class="match-list">
+  {% for m in matches %}
+  <div class="card match-card">
+    <div class="match-top">
+      <h3>{{ m.user.name }}</h3>
+      <span class="badge badge-score">{{ m.score }}% Match</span>
+    </div>
+    <p class="muted">{{ m.user.branch }}{% if m.user.branch and m.user.college %} · {% endif %}{{ m.user.college }}</p>
+    <p>{{ m.user.bio or '' }}</p>
+
+    <div class="match-why">
+      <strong>Why this match?</strong>
+      <ul>
+        {% for reason in m.reasons %}<li>{{ reason }}</li>{% endfor %}
+      </ul>
+    </div>
+
+    <div class="match-actions">
+      <form method="POST" action="{{ url_for('requests.send_invite', to_user_id=m.user.id) }}">
+        <input type="hidden" name="message" value="Match for: {{ parsed.raw_text }}">
+        <button type="submit" class="btn btn-primary btn-sm">Invite</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No matches found. Try registering more sample users, or check the Discover page.</p>
+{% endif %}
+
+{% endblock %}

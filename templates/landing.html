@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}SkillSwap AI — Find. Build. Learn.{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <h1>Find the Right Person.<br>Build the Right Team.<br>Learn Together.</h1>
+  <p class="hero-sub">
+    SkillSwap AI matches students by skill, explains every match, spots the
+    gaps in your team, and pairs people up to teach each other.
+  </p>
+  <div class="hero-actions">
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Find a Person</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-outline btn-lg">Build a Team</a>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <h2>How it works</h2>
+  <div class="steps-grid">
+    <div class="card step-card">
+      <div class="step-number">1</div>
+      <h3>Create your profile</h3>
+      <p>List your skills, what you can teach, and what you want to learn.</p>
+    </div>
+    <div class="card step-card">
+      <div class="step-number">2</div>
+      <h3>Describe what you need</h3>
+      <p>"I need a frontend dev for my AI project" — plain English, no forms.</p>
+    </div>
+    <div class="card step-card">
+      <div class="step-number">3</div>
+      <h3>Get matched</h3>
+      <p>See ranked, explainable compatibility scores for real people.</p>
+    </div>
+    <div class="card step-card">
+      <div class="step-number">4</div>
+      <h3>Build your team</h3>
+      <p>Spot missing skills instantly and get recommendations to fill them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Main features</h2>
+  <div class="features-grid">
+    <div class="card feature-card">
+      <span class="feature-tag">AI Matching</span>
+      <h3>Natural-language search</h3>
+      <p>Type what you need in plain English — no dropdowns to fill out.</p>
+    </div>
+    <div class="card feature-card">
+      <span class="feature-tag">Team Builder</span>
+      <h3>Skill-gap analysis</h3>
+      <p>See exactly which skills your team is missing, and who can fill them.</p>
+    </div>
+    <div class="card feature-card">
+      <span class="feature-tag">SkillSwap</span>
+      <h3>Mutual learning</h3>
+      <p>Find someone who can teach you what you want, while you teach them back.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to find your team?</h2>
+  <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Get Started — It's Free</a>
+</section>
+
+{% endblock %}

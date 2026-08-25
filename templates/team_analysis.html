@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Team Analysis — SkillSwap AI{% endblock %}
+{% block content %}
+
+<h1>{{ team['name'] }}</h1>
+<p class="muted">{{ team['project_requirements'] }}</p>
+
+<div class="card">
+  <h3>Team Members</h3>
+  <div class="tag-list">
+    {% for m in analysis.members %}<span class="tag">{{ m.name }}</span>{% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>Skill Coverage</h3>
+  {% if required_skills %}
+    <ul class="skill-coverage-list">
+      {% for skill in required_skills %}
+        <li>
+          {% if skill in analysis.coverage %}
+            <span class="check-yes">✓</span>
+          {% else %}
+            <span class="check-no">✗</span>
+          {% endif %}
+          {{ skill }}
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="{% if analysis.missing %}gap-warning{% else %}gap-ok{% endif %}">
+      {% if analysis.missing %}
+        {{ analysis.missing|length }} skill gap{{ 's' if analysis.missing|length != 1 else '' }} detected.
+      {% else %}
+        Your team covers all required skills! 🎉
+      {% endif %}
+    </p>
+  {% else %}
+    <p class="muted">Add project requirements (mentioning specific skills) to see a gap analysis.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>All Skills on This Team</h3>
+  {% if analysis.team_skills %}
+    <div class="tag-list">
+      {% for s in analysis.team_skills %}<span class="tag">{{ s }}</span>{% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No skills recorded for these members yet.</p>
+  {% endif %}
+</div>
+
+{% if recommendations %}
+<div class="card">
+  <h3>Recommended People to Fill Gaps</h3>
+  <div class="match-list">
+    {% for r in recommendations %}
+    <div class="card match-card">
+      <h3>{{ r.user.name }}</h3>
+      <p class="muted">Can fill: {{ r.fills|join(', ') }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

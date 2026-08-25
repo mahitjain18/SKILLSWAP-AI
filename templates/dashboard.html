@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SkillSwap AI{% endblock %}
+{% block content %}
+
+<h1>Welcome, {{ user['name'] }} 👋</h1>
+
+<div class="dashboard-grid">
+
+  <div class="card">
+    <h3>Profile Completion</h3>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: {{ completion }}%"></div>
+    </div>
+    <p class="muted">{{ completion }}% complete</p>
+    <a href="{{ url_for('profile.edit_profile') }}" class="btn btn-outline btn-sm">Complete Profile</a>
+  </div>
+
+  <div class="card">
+    <h3>Find People</h3>
+    <p class="muted">Describe what you need and let AI find your best matches.</p>
+    <a href="{{ url_for('discover.discover') }}" class="btn btn-primary btn-sm">Go to Discover</a>
+  </div>
+
+  <div class="card">
+    <h3>Your Teams</h3>
+    {% if teams %}
+      <ul class="simple-list">
+        {% for team in teams %}
+          <li><a href="{{ url_for('team.team_analysis', team_id=team['id']) }}">{{ team['name'] }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No teams yet.</p>
+    {% endif %}
+    <a href="{{ url_for('team.list_teams') }}" class="btn btn-outline btn-sm">Build a Team</a>
+  </div>
+
+  <div class="card">
+    <h3>Notifications</h3>
+    {% if pending_received %}
+      <ul class="simple-list">
+        {% for r in pending_received %}
+          <li>
+            {{ r.from_name }} sent you {{ 'an invite' if r.request_type == 'invite' else 'a SkillSwap request' }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No new notifications.</p>
+    {% endif %}
+    <a href="{{ url_for('requests.view_requests') }}" class="btn btn-outline btn-sm">View Requests</a>
+  </div>
+
+  <div class="card">
+    <h3>SkillSwap Opportunities</h3>
+    {% if swap_matches %}
+      <ul class="simple-list">
+        {% for m in swap_matches %}
+          <li>{{ m['user']['name'] }} — {{ m['score'] }}% match</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No mutual swaps found yet. Add "can teach" and "want to learn" skills to your profile.</p>
+    {% endif %}
+    <a href="{{ url_for('skillswap.skillswap') }}" class="btn btn-outline btn-sm">View SkillSwap</a>
+  </div>
+
+</div>
+
+{% endblock %}

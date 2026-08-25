@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Requests — SkillSwap AI{% endblock %}
+{% block content %}
+
+<h1>Requests</h1>
+
+<div class="card">
+  <h3>Received</h3>
+  {% if received %}
+    <div class="match-list">
+      {% for r in received %}
+      <div class="card match-card">
+        <div class="match-top">
+          <h3>{{ r.from_name }}</h3>
+          <span class="badge {% if r.request_type == 'invite' %}badge-invite{% else %}badge-swap{% endif %}">
+            {{ 'Invite' if r.request_type == 'invite' else 'SkillSwap' }}
+          </span>
+        </div>
+        {% if r.message %}<p class="muted">{{ r.message }}</p>{% endif %}
+        <p class="small muted">Status: {{ r.status|capitalize }}</p>
+        {% if r.status == 'pending' %}
+        <div class="match-actions">
+          <form method="POST" action="{{ url_for('requests.accept_request', request_id=r.id) }}">
+            <button type="submit" class="btn btn-primary btn-sm">Accept</button>
+          </form>
+          <form method="POST" action="{{ url_for('requests.decline_request', request_id=r.id) }}">
+            <button type="submit" class="btn btn-outline btn-sm">Decline</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No requests received yet.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Sent</h3>
+  {% if sent %}
+    <ul class="simple-list">
+      {% for r in sent %}
+        <li>
+          {{ 'Invite to' if r.request_type == 'invite' else 'SkillSwap request to' }}
+          <strong>{{ r.to_name }}</strong> — {{ r.status|capitalize }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">You haven't sent any requests yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

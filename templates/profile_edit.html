@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile — SkillSwap AI{% endblock %}
+{% block content %}
+
+<div class="card form-card">
+  <h1>Edit Your Profile</h1>
+  <form method="POST" action="{{ url_for('profile.edit_profile') }}">
+    <label>College</label>
+    <input type="text" name="college" value="{{ user['college'] or '' }}">
+
+    <label>Branch</label>
+    <input type="text" name="branch" value="{{ user['branch'] or '' }}">
+
+    <label>Bio</label>
+    <textarea name="bio" rows="3">{{ user['bio'] or '' }}</textarea>
+
+    <label>Experience</label>
+    <input type="text" name="experience" value="{{ user['experience'] or '' }}" placeholder="e.g. 1 year, built 2 projects">
+
+    <label>Availability</label>
+    <input type="text" name="availability" value="{{ user['availability'] or '' }}" placeholder="e.g. Weekends, Evenings">
+
+    <label>Skills You Have <span class="muted small">(comma-separated, e.g. Python, React, SQL)</span></label>
+    <input type="text" name="have_skills" placeholder="Python, React, SQL">
+
+    <label>Skills You Can Teach <span class="muted small">(comma-separated)</span></label>
+    <input type="text" name="can_teach" placeholder="Python, UI/UX">
+
+    <label>Skills You Want to Learn <span class="muted small">(comma-separated)</span></label>
+    <input type="text" name="want_to_learn" placeholder="React, Machine Learning">
+
+    <button type="submit" class="btn btn-primary btn-block">Save Profile</button>
+  </form>
+  <p class="muted small">Note: saving replaces your current skill list with what's typed above.</p>
+</div>
+
+{% endblock %}

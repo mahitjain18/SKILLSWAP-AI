@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — SkillSwap AI{% endblock %}
+{% block content %}
+
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <h1>Create your account</h1>
+    <p class="muted">Basic info first — you'll add skills right after.</p>
+
+    <form method="POST" action="{{ url_for('auth.register') }}">
+      <label>Name</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <label>College</label>
+      <input type="text" name="college">
+
+      <label>Branch</label>
+      <input type="text" name="branch">
+
+      <label>Bio</label>
+      <textarea name="bio" rows="3" placeholder="A short line about you"></textarea>
+
+      <label>Experience</label>
+      <input type="text" name="experience" placeholder="e.g. 1 year, built 2 projects">
+
+      <label>Availability</label>
+      <input type="text" name="availability" placeholder="e.g. Weekends, Evenings">
+
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <p class="muted small">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</div>
+
+{% endblock %}

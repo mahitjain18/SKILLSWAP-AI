@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Team Builder — SkillSwap AI{% endblock %}
+{% block content %}
+
+<h1>Team Builder</h1>
+
+<div class="card">
+  <h3>Create a New Team</h3>
+  <form method="POST" action="{{ url_for('team.create_team') }}">
+    <label>Team Name</label>
+    <input type="text" name="team_name" required placeholder="e.g. Hack Heroes">
+
+    <label>Project Requirements <span class="muted small">(mention skills you need — e.g. "frontend, UI/UX, python")</span></label>
+    <textarea name="requirements" rows="2" placeholder="We're building an AI app and need Python, Frontend, and UI/UX"></textarea>
+
+    <label>Add Existing Members</label>
+    <select name="member_ids" multiple size="5">
+      {% for u in all_users %}
+        <option value="{{ u['id'] }}">{{ u['name'] }}</option>
+      {% endfor %}
+    </select>
+    <p class="muted small">Hold Ctrl/Cmd to select multiple.</p>
+
+    <button type="submit" class="btn btn-primary btn-block">Create Team</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Your Teams</h3>
+  {% if teams %}
+    <ul class="simple-list">
+      {% for t in teams %}
+        <li><a href="{{ url_for('team.team_analysis', team_id=t['id']) }}">{{ t['name'] }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No teams yet — create one above.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

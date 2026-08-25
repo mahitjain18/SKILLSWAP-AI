@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Discover — SkillSwap AI{% endblock %}
+{% block content %}
+
+<div class="card discover-card">
+  <h1>What do you need?</h1>
+  <p class="muted">Describe it in plain English — SkillSwap AI will pull out the skills.</p>
+
+  <form method="POST" action="{{ url_for('discover.match_results') }}">
+    <textarea name="request_text" rows="3" required
+      placeholder="e.g. I need someone who knows frontend and can help with my AI project.">{{ request.form.get('request_text', '') }}</textarea>
+    <button type="submit" class="btn btn-primary btn-block">Find Matches</button>
+  </form>
+</div>
+
+{% if submitted and parsed %}
+<div class="card">
+  <h3>What we understood</h3>
+  <p><strong>Skills detected:</strong>
+    {% if parsed.skills %}
+      <span class="tag-list">{% for s in parsed.skills %}<span class="tag">{{ s }}</span>{% endfor %}</span>
+    {% else %}<span class="muted">None detected — try mentioning specific skills like "Python" or "frontend".</span>{% endif %}
+  </p>
+  <p><strong>Level guess:</strong> {{ parsed.level }}</p>
+</div>
+{% endif %}
+
+{% endblock %}
