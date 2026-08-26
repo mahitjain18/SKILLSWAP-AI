@@ -20,6 +20,19 @@ app.register_blueprint(team_bp)
 app.register_blueprint(skillswap_bp)
 app.register_blueprint(requests_bp)
 
+# Create the database tables as soon as the app is imported (not just when
+# run directly). This matters for hosting services like Render, which start
+# the app through a production server (gunicorn) instead of "python app.py".
+init_db()
+
+# If the database has no users yet (first deploy, or a fresh restart on a
+# host that resets storage), automatically load the demo accounts so the
+# site isn't empty when judges open the link.
+existing_users = query("SELECT id FROM users LIMIT 1")
+if not existing_users:
+    from seed_demo_data import seed
+    seed()
+
 
 @app.route("/")
 def landing():
@@ -63,5 +76,5 @@ def dashboard():
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
+    
